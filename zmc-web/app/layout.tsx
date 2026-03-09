@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { Titillium_Web } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import Nav from "./components/nav/Nav";
+import { cn } from "@/lib/utils";
 
-const titilliumWeb = Titillium_Web({
-  variable: "--font-titillium-web",
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "600", "700", "900"],
-});
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -20,9 +17,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={cn("font-sans", geist.variable)}>
       <body
-        className={`${titilliumWeb.variable} antialiased`}
+        className={`${geist.variable} antialiased p-6`}
       >
         <Nav />
         {children}

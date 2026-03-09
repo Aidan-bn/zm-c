@@ -1,7 +1,9 @@
 import React from 'react'
 
-export default function shop() {
+export default function page() {
   return (
-    <div>This is a shop page</div>
+    <main>
+       <h1 className="text-4xl font-bold text-center mt-10">Welcome to Shop Page!</h1>
+    </main>
   )
 }

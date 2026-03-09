@@ -2,6 +2,8 @@ import React from 'react'
 
 export default function page() {
   return (
-    <div>This is an about page</div>
+    <main>
+       <h1 className="text-4xl font-bold text-center mt-10">Welcome to About Page!</h1>
+    </main>
   )
 }
