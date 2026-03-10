@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { Menu, ShoppingCart } from 'lucide-react'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
+import { navLinks } from '@/lib/utils'
 
 export default function Nav() {
     const [open, setOpen] = useState(false);
@@ -14,16 +15,16 @@ export default function Nav() {
 
   return (
     <header className='border-b'>
-        <div className='conatiner mx-auto flex items-center justify-between py-4'>
-            <Link href='/'><Image src={Logo} alt="Logo" className='w-8'/></Link>
+        <div className='conatiner mx-auto flex items-center justify-between bg-red-100 p-4 mt-1'>
+            <Link href='/' className='flex gap-2 justfy-center items-center'>
+                <Image src={Logo} alt="Logo" className='w-8'/>
+                Champion Agroworld
+            </Link>
             {/* Desktop menu */}
-            <nav className='hidden md:flex items-center gap-6 md:w-60dvw'>
-                <Link href="/">Home</Link>
-                <Link href="/pages/about">About Us</Link>
-                <Link href="/pages/contact">Contact Us</Link>
-                <Link href="/pages/portfolio">Portfolio</Link>
-                <Link href="/pages/shoppers">Shoppers</Link>
-                <Link href="/pages/products">Products and Service</Link>
+            <nav className='hidden md:flex items-center gap-6 md:w-60dvw uppercase'>
+                {
+                    navLinks.map(link => <Link href={link.path}>{link.tag}</Link>
+                )}
                 <Button variant='destructive' size="icon-lg">
                     <Link href="/pages/cart">
                         <ShoppingCart className='h-8 w-8' />
@@ -40,14 +41,14 @@ export default function Nav() {
                     </SheetTrigger>
                     <SheetContent side='right' className='w-[25px] '>
                         <nav className='flex flex-col items-start gap-4 mt-16 p-6'>
-                            <Link href="/" onClick={closeMenu}>Home</Link>
-                            <Link href="/pages/about" onClick={closeMenu}>About Us</Link>
-                            <Link href="/pages/contact" onClick={closeMenu}> Contact Us</Link>
-                            <Link href="/pages/portfolio" onClick={closeMenu}>Portfolio </Link>
-                            <Link href="/pages/shoppers" onClick={closeMenu}> Shoppers</Link>
-                            <Link href="/pages/products" onClick={closeMenu}>Products and Service</Link>
-                            <Link href="/pages/cart" className='flex m-auto items-center gap-2' onClick={closeMenu}>
-                                <ShoppingCart className='h-5 w-5 mt-8' />
+                            {   
+                                navLinks.map(link => 
+                                <Link href={link.path} onClick={closeMenu}>{link.tag}</Link> 
+                                )}
+                            <Link href="/pages/cart" className='m-auto' onClick={closeMenu}>
+                                <Button variant="destructive" >
+                                    <ShoppingCart className='h-5 w-5' />
+                                </Button>
                             </Link>
                         </nav>
                     </SheetContent>
