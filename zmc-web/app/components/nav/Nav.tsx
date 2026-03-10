@@ -23,7 +23,7 @@ export default function Nav() {
             {/* Desktop menu */}
             <nav className='hidden md:flex items-center gap-6 md:w-60dvw uppercase'>
                 {
-                    navLinks.map(link => <Link href={link.path}>{link.tag}</Link>
+                    navLinks.map(link => <Link href={link.path} className='text-sm '>{link.tag}</Link>
                 )}
                 <Button variant='destructive' size="icon-lg">
                     <Link href="/pages/cart">
