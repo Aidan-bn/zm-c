@@ -40,6 +40,7 @@ export const navLinks = [
 
 export const images = [
   '/landing/agri-bg-01.jpg',
+  '/landing/agri-bg-03.jpg',
   '/landing/agri-bg-04.jpg',
   '/landing/agri-bg-05.jpg'
 ];
