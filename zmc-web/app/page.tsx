@@ -1,7 +1,11 @@
-export default function Home() {
+import BackgroundCarousel from "./components/carousel/Background";
+import Introduction from "./components/Introduction/Introduction";
+
+export default function page() {
   return (
-    <main>
-      <h1 className="text-4xl font-bold text-center mt-10">Welcome to ZMC Web!</h1>
+    <main className="w-full h-100 ">
+      <BackgroundCarousel />
+      <Introduction />
     </main>
   );
 }

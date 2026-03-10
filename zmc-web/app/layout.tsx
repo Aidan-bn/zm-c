@@ -19,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
       <body
-        className={`${geist.variable} antialiased p-6`}
+        className= 'antialiased w-full min-h-screen relative'
       >
         <Nav />
         {children}
